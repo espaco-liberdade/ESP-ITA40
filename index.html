@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 40: Escribiendo un Artículo de Opinión - Pasaporte Italiano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.7;
+        }
+        .header-gradient {
+            background: linear-gradient(90deg, #008C45 0%, #F4F5F0 50%, #CD212A 100%);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #008C45;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .ipa {
+            font-family: monospace;
+            color: #3498db;
+            font-weight: bold;
+        }
+        .pronuncia-guia {
+            font-style: italic;
+            color: #666;
+            font-size: 0.85em;
+            display: block;
+        }
+        .audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            color: #3498db;
+            transition: transform 0.2s;
+            padding: 2px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .audio-btn:hover {
+            transform: scale(1.2);
+        }
+        .nota-gramatical, .bloco-cultural {
+            background: #fdfbeA;
+            border-left: 5px solid #008C45;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .nota-dica {
+            background: #fff0f1;
+            border-left: 5px solid #CD212A;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .gabarito-oculto {
+            background-color: #b21b22;
+            color: #b21b22;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .gabarito-oculto:hover {
+            background-color: #fff0f1;
+            color: #b21b22;
+        }
+        .gabarito-section {
+            background-color: #fff8e1;
+            border: 1px solid #ffecb3;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        .traduccion-pequena {
+            font-size: 0.8em;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+    <script>
+        let voices = [];
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+        }
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        loadVoices();
+
+        function playAudio(text) {
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'it-IT';
+            utterance.rate = 0.85;
+
+            const voice =
+                voices.find(v => v.lang === 'it-IT' && !v.localService && /Google|Premium|Enhanced|Siri/i.test(v.name)) ||
+                voices.find(v => v.lang === 'it-IT') ||
+                voices.find(v => v.lang.startsWith('it'));
+
+            if (voice) utterance.voice = voice;
+            speechSynthesis.speak(utterance);
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- BOTÓN VOLVER -->
+    <div class="max-w-6xl mx-auto mb-6">
+        <a href="https://espaco-liberdade.github.io/ESP-ITA" class="inline-flex items-center text-[#3498db] font-semibold hover:underline">
+            ← Volver al Menú
+        </a>
+    </div>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <header class="max-w-6xl mx-auto mb-10 text-center">
+        <div class="header-gradient p-1 rounded-lg shadow-lg">
+            <div class="bg-white p-6 rounded-md">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800 uppercase tracking-tight">
+                    📘 Clase 40: Escribiendo un Artículo de Opinión 🇮🇹<br>
+                    <span class="text-2xl text-gray-500 font-normal">(Scrivere un Articolo di Opinione)</span>
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-12">
+        
+        <!-- 1. INTRODUCCIÓN -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6">1. Introducción</h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-justify">
+                <p><em>¡Congratulazioni vivissime! <span class="traduccion-pequena">(¡Muchísimas felicidades!)</span></em> Has llegado a la última clase del Módulo 4, el gran repaso del nivel B2.</p>
+                <p>Ahora es el momento de usar todo tu conocimiento para una de las tareas más complejas y gratificantes: la <strong>producción de textos argumentativos y cohesivos</strong>. En esta clase, repasaremos las estructuras gramaticales avanzadas que hemos aprendido y, principalmente, nos centraremos en los conectores lógicos que dan fuerza y claridad a nuestras ideas. El objetivo es consolidar tu capacidad para expresar opiniones, construir argumentos y escribir textos bien estructurados, preparándote para el nivel C1, el de la competencia técnica. <em>¿Sei pronto/a a dimostrare la tua competenza? <span class="traduccion-pequena">(¿Estás listo/a para demostrar tu competencia?)</span></em></p>
+            </div>
+        </section>
+
+        <!-- 2. VOCABULARIO CLAVE -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 text-center md:text-left">2. Vocabulario clave: Escritura Académica</h2>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Italiano + Audio</th>
+                            <th>Traducción / Pronunciación</th>
+                            <th>Italiano + Audio</th>
+                            <th>Traducción / Pronunciación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">Il saggio <button class="audio-btn" onclick="playAudio('Il saggio')">🔊</button></div></td>
+                            <td>El ensayo<br><span class="ipa">/il ˈsad.dʒo/</span><br><span class="pronuncia-guia">(Il SÁ-djo)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">L'analisi <button class="audio-btn" onclick="playAudio('Lanalisi')">🔊</button></div></td>
+                            <td>El análisis<br><span class="ipa">/laˈna.li.zi/</span><br><span class="pronuncia-guia">(La-NÁ-li-zi)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">L'articolo (di opinione) <button class="audio-btn" onclick="playAudio('Larticolo di opinione')">🔊</button></div></td>
+                            <td>El artículo (de opinión)<br><span class="ipa">/larˈti.ko.lo/</span><br><span class="pronuncia-guia">(Lar-TÍ-co-lo)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">La fonte <button class="audio-btn" onclick="playAudio('La fonte')">🔊</button></div></td>
+                            <td>La fuente<br><span class="ipa">/la ˈfon.te/</span><br><span class="pronuncia-guia">(La FÓN-te)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">La tesi <button class="audio-btn" onclick="playAudio('La tesi')">🔊</button></div></td>
+                            <td>La tesis<br><span class="ipa">/la ˈtɛ.zi/</span><br><span class="pronuncia-guia">(La TÉ-zi)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Il dato <button class="audio-btn" onclick="playAudio('Il dato')">🔊</button></div></td>
+                            <td>El dato<br><span class="ipa">/il ˈda.to/</span><br><span class="pronuncia-guia">(Il DÁ-to)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">L'argomentazione <button class="audio-btn" onclick="playAudio('Largomentazione')">🔊</button></div></td>
+                            <td>La argumentación<br><span class="ipa">/lar.ɡo.men.tatˈtsjo.ne/</span><br><span class="pronuncia-guia">(Lar-go-men-ta-TSIÓ-ne)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">La citazione <button class="audio-btn" onclick="playAudio('La citazione')">🔊</button></div></td>
+                            <td>La cita<br><span class="ipa">/la tʃi.tatˈtsjo.ne/</span><br><span class="pronuncia-guia">(La tchi-ta-TSIÓ-ne)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">La struttura <button class="audio-btn" onclick="playAudio('La struttura')">🔊</button></div></td>
+                            <td>La estructura<br><span class="ipa">/la strutˈtu.ra/</span><br><span class="pronuncia-guia">(La strut-TÚ-ra)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Approfondire <button class="audio-btn" onclick="playAudio('Approfondire')">🔊</button></div></td>
+                            <td>Profundizar<br><span class="ipa">/ap.pro.fonˈdi.re/</span><br><span class="pronuncia-guia">(Ap-pro-fon-DÍ-re)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">L'introduzione <button class="audio-btn" onclick="playAudio('Lintroduzione')">🔊</button></div></td>
+                            <td>La introducción<br><span class="ipa">/lin.tro.dutˈtsjo.ne/</span><br><span class="pronuncia-guia">(Lin-tro-du-TSIÓ-ne)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Sostenere <button class="audio-btn" onclick="playAudio('Sostenere')">🔊</button></div></td>
+                            <td>Sostener / Apoyar<br><span class="ipa">/so.steˈne.re/</span><br><span class="pronuncia-guia">(Sos-te-NÊ-re)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">Lo sviluppo <button class="audio-btn" onclick="playAudio('Lo sviluppo')">🔊</button></div></td>
+                            <td>El desarrollo<br><span class="ipa">/lo zviˈlup.po/</span><br><span class="pronuncia-guia">(Lo zvi-LÚP-po)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Dimostrare <button class="audio-btn" onclick="playAudio('Dimostrare')">🔊</button></div></td>
+                            <td>Demostrar<br><span class="ipa">/di.moˈstra.re/</span><br><span class="pronuncia-guia">(Di-mos-TRÁ-re)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">La conclusione <button class="audio-btn" onclick="playAudio('La conclusione')">🔊</button></div></td>
+                            <td>La conclusión<br><span class="ipa">/la kon.kluˈzjo.ne/</span><br><span class="pronuncia-guia">(La con-clu-ZIÓ-ne)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Evidenziare <button class="audio-btn" onclick="playAudio('Evidenziare')">🔊</button></div></td>
+                            <td>Evidenciar / Destacar<br><span class="ipa">/e.vi.denˈtsja.re/</span><br><span class="pronuncia-guia">(E-vi-den-TSIÁ-re)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">Il paragrafo <button class="audio-btn" onclick="playAudio('Il paragrafo')">🔊</button></div></td>
+                            <td>El párrafo<br><span class="ipa">/il paˈra.ɡra.fo/</span><br><span class="pronuncia-guia">(Il pa-RÁ-gra-fo)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Affrontare (un tema) <button class="audio-btn" onclick="playAudio('Affrontare un tema')">🔊</button></div></td>
+                            <td>Afrontar / Abordar (un tema)<br><span class="ipa">/af.fronˈta.re/</span><br><span class="pronuncia-guia">(Af-fron-TÁ-re)</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="flex items-center justify-between font-bold">Il concetto <button class="audio-btn" onclick="playAudio('Il concetto')">🔊</button></div></td>
+                            <td>El concepto<br><span class="ipa">/il konˈtʃɛt.to/</span><br><span class="pronuncia-guia">(Il con-CHÉT-to)</span></td>
+                            <td><div class="flex items-center justify-between font-bold">Includere <button class="audio-btn" onclick="playAudio('Includere')">🔊</button></div></td>
+                            <td>Incluir<br><span class="ipa">/inˈklu.de.re/</span><br><span class="pronuncia-guia">(In-CLÚ-de-re)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. GRAMÁTICA ESENCIAL -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase">3. Resumen Gramatical: Herramientas para la Argumentación</h2>
+            
+            <div class="nota-gramatical">
+                <h4 class="font-bold text-lg mb-4 text-[#005a2c]">💡 Riepilogo del Livello B2</h4>
+                <p class="mb-4">En este módulo, has adquirido las herramientas para la fluidez y para la expresión de matices. Para escribir un buen texto argumentativo, las necesitarás todas:</p>
+                <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+                    <li><strong>Pronomi Relativi (che, cui):</strong> Esenciales para conectar ideas y crear frases complejas sin repetición. (ej: <em>La tecnologia è uno strumento <strong>che</strong> ha cambiato le nostre vite.</em>)</li>
+                    <li><strong>Periodo Ipotetico:</strong> Fundamental para explorar hipótesis y sus consecuencias. (ej: <em><strong>Se</strong> usassimo meglio i social, <strong>sarebbero</strong> più utili.</em>)</li>
+                    <li><strong>Trapassato Prossimo:</strong> Crucial para contextualizar eventos pasados en una secuencia lógica. (ej: <em>La società è cambiata perché la tecnologia <strong>aveva già trasformato</strong> la comunicazione.</em>)</li>
+                    <li><strong>Condizionale (Semplice e Composto):</strong> Perfecto para expresar opiniones de forma educada y para hablar de hipótesis. (ej: <em><strong>Sarebbe</strong> meglio limitare l'uso dei cellulari.</em>)</li>
+                    <li><strong>Congiuntivo:</strong> Obligatorio después de verbos de opinión para expresar subjetividad. (ej: <em><strong>Credo che</strong> i giovani <strong>passino</strong> troppo tempo online.</em>)</li>
+                </ul>
+
+                <h4 class="font-bold text-lg mt-8 mb-4 text-[#b21b22]">💡 I Connettivi Logici (Los Conectores Lógicos)</h4>
+                <p class="mb-4 text-sm">Para dar cohesión y coherencia a tu texto, el uso de conectores es fundamental. Guían al lector a través de tu razonamiento.</p>
+                <div class="overflow-x-auto">
+                    <table class="text-sm">
+                        <thead><tr><th>Función</th><th>Conectores</th><th>Ejemplo</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Añadir una idea</strong></td><td>Inoltre, In aggiunta a ciò, Peraltro</td><td><em><strong>Inoltre</strong>, è necessario considerare l'impatto sociale.</em></td></tr>
+                            <tr><td><strong>Expresar una contraposición</strong></td><td>Tuttavia, Ciononostante, Mentre, D'altra parte</td><td><em>La tecnologia è utile, <strong>tuttavia</strong> presenta dei rischi.</em></td></tr>
+                            <tr><td><strong>Dar causa o explicación</strong></td><td>Poiché, Dato che, Siccome, Infatti</td><td><em>Molti giovani sono stressati <strong>poiché</strong> sentono la pressione dei social.</em></td></tr>
+                            <tr><td><strong>Indicar una consecuencia</strong></td><td>Pertanto, Dunque, Quindi, Di conseguenza</td><td><em>Molti non leggono; <strong>pertanto</strong>, il loro vocabolario è limitato.</em></td></tr>
+                            <tr><td><strong>Ejemplificar</strong></td><td>Ad esempio, Per esempio, In particolare</td><td><em>Ci sono molti rischi, <strong>ad esempio</strong>, la perdita della privacy.</em></td></tr>
+                            <tr><td><strong>Concluir</strong></td><td>In conclusione, In sintesi, Insomma, Per concludere</td><td><em><strong>In conclusione</strong>, è fondamentale trovare un equilibrio.</em></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FRASES ESENCIALES (3 COLUMNAS - 40 FRASES) -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase">4. Frases Esenciales para el Día a Día</h2>
+            <div class="overflow-x-auto">
+                <table class="text-sm">
+                    <thead>
+                        <tr>
+                            <th>ITALIANO + ÁUDIO</th>
+                            <th>TRANSCRIÇÃO IPA + SIMPLIFICADA</th>
+                            <th>TRADUCCIÓN</th>
+                        </tr>
+                    </thead>
+                    <tbody id="phrases-container">
+                        <script>
+                            const aula40Phrases = [
+                                ["Oggi vorrei scrivere un articolo di opinione sull'uso della tecnologia.", "/ˈɔd.dʒi vorˈrɛi ˈskri.ve.re un arˈti.ko.lo di o.piˈnjo.ne sulˈlu.zo ˈdel.la tek.no.loˈdʒi.a/", "(Ó-dji vor-RÉI SCRÍ-ve-re un ar-TÍ-co-lo di o-pi-NIÔ-ne sul-LÚ-zo DÉL-la tec-no-lo-DJÍ-a)", "Hoy quisiera escribir un artículo de opinión sobre el uso de la tecnología."],
+                                ["Innanzitutto, penso che la tecnologia abbia migliorato le nostre vite.", "/in.nan.tsiˈtut.to ˈpɛn.so ke la tek.no.loˈdʒi.a ˈab.bja miʎ.ʎoˈra.to le ˈnɔ.stre ˈvi.te/", "(In-nan-tsi-TÚT-to, PÊN-so ke la tec-no-lo-DJÍ-a ÁB-bia mi-lho-RÁ-to le NÓS-tre VÍ-te)", "Ante todo, pienso que la tecnología ha mejorado nuestras vidas."],
+                                ["Infatti, oggi possiamo comunicare con persone in tutto il mondo.", "/inˈfat.ti ˈɔd.dʒi posˈsja.mo ko.mu.niˈka.re kon perˈso.ne in ˈtut.to il ˈmon.do/", "(In-FÁT-ti, Ó-dji pos-SIÁ-mo co-mu-ni-CÁ-re con per-SÔ-ne in TÚT-to il MÔN-do)", "De hecho, hoy podemos comunicarnos con personas en todo el mundo."],
+                                ["Inoltre, l'accesso all'informazione è molto più facile che in passato.", "/iˈnol.tre latˈtʃɛs.so al.lin.for.matˈtsjo.ne ɛ ˈmol.to ˈpju ˈfa.tʃi.le ke in pasˈsa.to/", "(I-NÓL-tre, la-TCHÊS-so al-lin-for-ma-TSIÔ-ne é MÓL-to piú FÁ-tchi-le ke in pas-SÁ-to)", "Además, el acceso a la información es mucho más fácil que en el pasado."],
+                                ["Tuttavia, bisogna considerare anche gli aspetti negativi.", "/tut.taˈvi.a biˈzoɲ.ɲa kon.si.deˈra.re ˈaŋ.ke ʎi aˈspɛt.ti ne.ɡaˈti.vi/", "(Tut-ta-VÍ-a, bi-ZÔ-nha con-si-de-RÁ-re ÁN-ke lhi as-PÉT-ti ne-ga-TÍ-vi)", "Sin embargo, hay que considerar también los aspectos negativos."],
+                                ["D'altra parte, i social network possono creare dipendenza.", "/ˈdal.tra ˈpar.te i ˈsɔ.ʃal ˈnɛt.work ˈpɔs.so.no kreˈa.re di.penˈdɛn.tsa/", "(DÁL-tra PÁR-te, i sô-cial nét-uork PÓS-so-no cre-Á-re di-pen-DÊN-tsa)", "Por otra parte, las redes sociales pueden crear dependencia."],
+                                ["Credo che questo sia un problema serio, soprattutto per i giovani.", "/ˈkre.do ke ˈkwe.sto ˈsi.a um proˈblɛ.ma ˈsɛ.rjo so.pratˈtut.to per i ˈdʒo.va.ni/", "(CRÊ-do ke QUÊS-to SÍ-a um pro-BLÉ-ma SÉ-rio, so-prat-TÚT-to per i DJÔ-va-ni)", "Creo que este es un problema serio, sobre todo para los jóvenes."],
+                                ["Se passassero meno tempo online, sarebbero più felici.", "/se pasˈsas.se.ro ˈme.no ˈtɛm.po onˈlain saˈrɛb.be.ro ˈpju feˈli.tʃi/", "(Se pas-SÁS-se-ro MÊ-no TÊM-po on-LÁIN, sa-RÉB-be-ro piú fe-LÍ-tchi)", "Si pasaran menos tiempo online, serían más felices."],
+                                ["Perciò, è importante usare la tecnologia con intelligenza.", "/perˈtʃɔ ɛ im.porˈtan.te uˈza.re la tek.no.loˈdʒi.a kon in.tel.liˈdʒɛn.tsa/", "(Per-TCHÓ, é im-por-TÁN-te u-ZÁ-re la tec-no-lo-DJÍ-a con in-tel-li-DJÊN-tsa)", "Por ello, es importante usar la tecnología con inteligencia."],
+                                ["In conclusione, penso che i vantaggi siano maggiori degli svantaggi.", "/in kon.kluˈzjo.ne ˈpɛn.so ke i vanˈtad.dʒi ˈsi.a.no madˈdʒo.ri deʎ.ʎi zvanˈtad.dʒi/", "(In con-clu-ZIÔ-ne, PÊN-so ke i van-TÁ-dji SÍ-a-no ma-DJÔ-ri de-lhi zvan-TÁ-dji)", "En conclusión, pienso que las ventajas son mayores que las desventajas."],
+                                ["L'argomento di cui vorrei parlare oggi è l'ambiente.", "/lar.ɡoˈmen.to di kui vorˈrɛi parˈla.re ˈɔd.dʒi ɛ lamˈbjɛn.te/", "(Lar-go-MÊN-to di cúi vor-RÉI par-LÁ-re Ó-dji é lam-BIÊN-te)", "El tema del que quisiera hablar hoy es el medio ambiente."],
+                                ["Innanzitutto, è innegabile che il nostro pianeta sia in pericolo.", "/in.nan.tsiˈtut.to ɛ in.neˈɡa.bi.le ke il ˈnɔ.stro pjaˈne.ta ˈsi.a in peˈri.ko.lo/", "(In-nan-tsi-TÚT-to, é in-ne-GÁ-bi-le ke il NÓS-tro pia-NÊ-ta SÍ-a in pe-RÍ-co-lo)", "Ante todo, es innegable que nuestro planeta está en peligro."],
+                                ["In più, le conseguenze del cambiamento climatico sono già visibili.", "/im ˈpju le kon.seˈɡwɛn.tse del kam.bjaˈmen.to kliˈma.ti.ko ˈso.no ˈdʒa viˈzi.bi.li/", "(Im piú, le con-se-GUÊN-tse del cam-bia-MÊN-to cli-MÁ-ti-co SÔ-no djá vi-ZÍ-bi-li)", "Además, las consecuencias del cambio climático ya son visibles."],
+                                ["Tuttavia, sono convinto che si possa ancora fare qualcosa.", "/tut.taˈvi.a ˈso.no konˈvin.to ke si ˈpɔs.sa anˈko.ra ˈfa.re kwalˈkɔ.za/", "(Tut-ta-VÍ-a, SÔ-no con-VÍN-to ke si PÓS-sa an-CÔ-ra FÁ-re qual-CÓ-za)", "Sin embargo, estoy convencido de que aún se puede hacer algo."],
+                                ["Bisogna che i governi agiscano subito.", "/biˈzoɲ.ɲa ke i ɡoˈvɛr.ni aˈdʒi.ska.no ˈsu.bi.to/", "(Bi-ZÔ-nha ke i go-VÉR-ni a-DJÍS-ca-no SÚ-bi-to)", "Es necesario que los gobiernos actúen de inmediato."],
+                                ["Per cominciare, si dovrebbero ridurre le emissioni.", "/per ko.minˈtʃa.re si doˈvrɛb.be.ro riˈdur.re le e.misˈsjo.ni/", "(Per co-min-TCHÁ-re, si do-VRÉB-be-ro ri-DÚR-re le e-mis-SIÔ-ni)", "Para empezar, se deberían reducir las emisiones."],
+                                ["Dunque, la soluzione dipende da tutti noi.", "/ˈduŋ.kwe la so.lutˈtsjo.ne diˈpɛn.de da ˈtut.ti noi/", "(DÚN-que, la so-lu-TSIÔ-ne di-PÊN-de da TÚT-ti nói)", "Por tanto, la solución depende de todos nosotros."],
+                                ["Per quanto riguarda l'educazione, credo che la scuola abbia un ruolo fondamentale.", "/per ˈkwan.to riˈɡwar.da le.du.katˈtsjo.ne ˈkre.do ke la ˈskwɔ.la ˈab.bja un ˈrwɔ.lo fon.da.menˈta.le/", "(Per QUÁN-to ri-GUÁR-da le-du-ca-TSIÔ-ne, CRÊ-do ke la SKUÔ-la ÁB-bia un RUÔ-lo fon-da-men-TÁ-le)", "En lo que respecta a la educación, creo que la escuela tiene un papel fundamental."],
+                                ["Sostengo la tesi secondo cui l'istruzione debba essere gratuita per tutti.", "/soˈstɛŋ.ɡo la ˈtɛ.zi seˈkon.do kui li.strutˈtsjo.ne ˈdeb.ba ˈɛs.se.re ɡraˈtwi.ta per ˈtut.ti/", "(Sos-TÊN-go la TÉ-zi se-CÔN-do cúi lis-tru-TSIÔ-ne DÉB-ba ÉS-se-re gra-TUÍ-ta per TÚT-ti)", "Sostengo la tesis según la cual la educación debe ser gratuita para todos."],
+                                ["Da un lato, ciò garantirebbe pari opportunità.", "/da un ˈla.to tʃɔ ɡa.ran.tiˈrɛb.be ˈpa.ri op.por.tu.niˈta/", "(Da un LÁ-to, tchó ga-ran-ti-RÉB-be PÁ-ri op-por-tu-ni-TÁ)", "Por un lado, esto garantizaría igualdad de oportunidades."],
+                                ["D'altro canto, qualcuno potrebbe dire che i costi sarebbero troppo alti.", "/ˈdal.tro ˈkan.to kwalˈku.no poˈtrɛb.be ˈdi.re ke i ˈkɔ.sti saˈrɛb.be.ro ˈtrɔp.po ˈal.ti/", "(DÁL-tro CÁN-to, qual-CÚ-no po-TRÉB-be DÍ-re ke i CÓS-ti sa-RÉB-be-ro TRÓP-po ÁL-ti)", "Por otro lado, alguien podría decir que los costes serían demasiado altos."],
+                                ["Nonostante ciò, credo che ne varrebbe la pena.", "/no.noˈstan.te tʃɔ ˈkre.do ke ne varˈrɛb.be la ˈpe.na/", "(No-nos-TÁN-te tchó, CRÊ-do ke ne var-RÉB-be la PÊ-na)", "A pesar de ello, creo que valdría la pena."],
+                                ["Cioè, l'investimento nel futuro dei giovani è sempre una buona idea.", "/tʃɔˈɛ lin.ve.stiˈmen.to nel fuˈtu.ro dei ˈdʒo.va.ni ɛ ˈsɛm.pre ˈu.na ˈbwɔ.na iˈdɛ.a/", "(Tcho-É, lin-ves-ti-MÊN-to nel fu-TÚ-ro déi DJÔ-va-ni é SÊM-pre Ú-na BUÔ-na i-DÉ-a)", "Es decir, la inversión en el futuro de los jóvenes es siempre una buena idea."],
+                                ["Vorrei aggiungere un'ultima considerazione.", "/vorˈrɛi adˈdʒun.dʒe.re uˈnul.ti.ma kon.si.de.ratˈtsjo.ne/", "(Vor-RÉI ad-DJÚN-dje-re u-NÚL-ti-ma con-si-de-ra-TSIÔ-ne)", "Quisiera añadir una última consideración."],
+                                ["In sintesi, è fondamentale agire ora.", "/in ˈsin.te.zi ɛ fon.da.menˈta.le aˈdʒi.re ˈo.ra/", "(In SÍN-te-zi, é fon-da-men-TÁ-le a-DJÍ-re Ô-ra)", "En síntesis, es fundamental actuar ahora."],
+                                ["Bisogna che tutti facciano la loro parte.", "/biˈzoɲ.ɲa ke ˈtut.ti ˈfat.tʃa.no la ˈlo.ro ˈpar.te/", "(Bi-ZÔ-nha ke TÚT-ti FÁ-tcha-no la LÔ-ro PÁR-te)", "Es necesario que todos hagan su parte."],
+                                ["Non si può più aspettare.", "/non si ˈpwɔ ˈpju a.spetˈta.re/", "(Non si puó piú as-pet-TÁ-re)", "Ya no se puede esperar."],
+                                ["Come ho detto prima, la situazione è seria.", "/ˈko.me ɔ ˈdet.to ˈpri.ma la si.twatˈtsjo.ne ɛ ˈsɛ.rja/", "(CÔ-me ó DÉT-to PRÍ-ma, la si-tua-TSIÔ-ne é SÉ-ria)", "Como he dicho antes, la situación es seria."],
+                                ["L'idea che hai proposto è ottima.", "/liˈdɛ.a ke ˈai proˈpo.sto ɛ ˈɔt.ti.ma/", "(Li-DÉ-a ke ái pro-PÔS-to é ÓT-ti-ma)", "La idea que has propuesto es óptima."],
+                                ["Tuttavia, non credo che sia facile da realizzare.", "/tut.taˈvi.a non ˈkre.do ke ˈsi.a ˈfa.tʃi.le da re.a.lidˈdza.re/", "(Tut-ta-VÍ-a, non CRÊ-do ke SÍ-a FÁ-tchi-le da re-a-li-DZÁ-re)", "Sin embargo, no creo que sea fácil de realizar."],
+                                ["È necessario che troviamo un compromesso.", "/ɛ ne.tʃesˈsa.rjo ke troˈvja.mo un kom.proˈmes.so/", "(É ne-tches-SÁ-rio ke tro-VIÁ-mo um com-pro-MÉS-so)", "Es necesario que encontremos un compromiso."],
+                                ["In altre parole, dobbiamo collaborare.", "/in ˈal.tre paˈrɔ.le dobˈbja.mo kol.la.boˈra.re/", "(In ÁL-tre pa-RÓ-le, dob-BIÁ-mo col-la-bo-RÁ-re)", "En otras palabras, debemos colaborar."],
+                                ["Sono del parere che si debba investire di più nell'istruzione.", "/ˈso.no del paˈre.re ke si ˈdeb.ba in.veˈsti.re di ˈpju nel.li.strutˈtsjo.ne/", "(SÔ-no del pa-RÊ-re ke si DÉB-ba in-ves-TÍ-re di piú nel-lis-tru-TSIÔ-ne)", "Soy de la opinión de que se debe invertir más en educación."],
+                                ["Poiché il problema è complesso, la soluzione non sarà semplice.", "/poiˈke il proˈblɛ.ma ɛ komˈplɛs.so la so.lutˈtsjo.ne non saˈra ˈsɛm.pli.tʃe/", "(Poi-KÉ il pro-BLÉ-ma é com-PLÉS-so, la so-lu-TSIÔ-ne non sa-RÁ SÊM-pli-tche)", "Dado que el problema es complejo, la solución no será simple."],
+                                ["Non ho dubbi sul fatto che tu abbia talento.", "/non ɔ ˈdub.bi sul ˈfat.to ke tu ˈab.bja taˈlɛn.to/", "(Non ó DÚB-bi sul FÁT-to ke tu ÁB-bia ta-LÊN-to)", "No tengo dudas sobre el hecho de que tienes talento."],
+                                ["Ciononostante, devi lavorare sodo.", "/tʃo.no.noˈstan.te ˈde.vi la.voˈra.re ˈsɔ.do/", "(Tcho-no-nos-TÁN-te, DÊ-vi la-vo-RÁ-re SÓ-do)", "No obstante, debes trabajar duro."],
+                                ["Questo dimostra che la mia tesi era corretta.", "/ˈkwe.sto diˈmo.stra ke la ˈmi.a ˈtɛ.zi ˈɛ.ra korˈrɛt.ta/", "(QUÊS-to di-MÔS-tra ke la MÍ-a TÉ-zi É-ra cor-RÉT-ta)", "Esto demuestra que mi tesis era correcta."],
+                                ["Da un certo punto di vista, hai ragione tu.", "/da un ˈtʃɛr.to ˈpun.to di ˈvi.sta ˈai raˈdʒo.ne ˈtu/", "(Da un TCHÉR-to PÚN-to di VÍ-s-ta, ái ra-DJÔ-ne tu)", "Desde cierto punto de vista, tienes razón tú."],
+                                ["Per riassumere, i problemi principali sono due.", "/per ri.asˈsu.me.re i proˈblɛ.mi prin.tʃiˈpa.li ˈso.no ˈdu.e/", "(Per rias-SÚ-me-re, i pro-BLÉ-mi prin-tchi-PÁ-li SÔ-no DÚ-e)", "Para resumir, los problemas principales son dos."],
+                                ["Infine, vorrei sottolineare un ultimo aspetto.", "/inˈfi.ne vorˈrɛi sot.to.li.neˈa.re uˈnul.ti.ma aˈspɛt.to/", "(In-FÍ-ne, vor-RÉI sot-to-li-ne-Á-re u-NÚL-ti-mo as-PÉT-to)", "Finalmente, quisiera subrayar un último aspecto."]
+                            ];
+
+                            const phraseTbody = document.getElementById('phrases-container');
+                            aula40Phrases.forEach((p, i) => {
+                                const row = document.createElement('tr');
+                                row.innerHTML = `
+                                    <td class="font-medium">
+                                        <div class="flex items-center gap-2">
+                                            <span>${i+1}. ${p[0]}</span>
+                                            <button class="audio-btn" onclick="playAudio('${p[0].replace(/'/g, "")}')">🔊</button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="ipa">${p[1]}</span>
+                                        <span class="pronuncia-guia">${p[2]}</span>
+                                    </td>
+                                    <td class="text-gray-600 text-sm">${p[3]}</td>
+                                `;
+                                phraseTbody.appendChild(row);
+                            });
+                        </script>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. TEXTO PARA ANÁLISIS -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 text-center md:text-left">5. Texto para Análisis: Vivere in Città o in Campagna?</h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed text-justify text-sm">
+                <p><strong>Lectura en Italiano:</strong></p>
+                <p class="bg-gray-50 p-4 rounded-lg italic border-l-4 border-[#008C45]">
+                    La scelta tra vivere in una grande città o in un piccolo paese di campagna è un argomento di cui si discute spesso. Innanzitutto, bisogna dire che entrambe le opzioni presentano vantaggi e svantaggi. Secondo me, la città offre indubbiamente più opportunità di lavoro e di svago. Inoltre, i servizi come i trasporti e gli ospedali sono generalmente migliori. Tuttavia, credo che la qualità della vita in città sia inferiore. C'è sempre molto traffico e l'inquinamento è un problema serio. D'altra parte, la campagna è più tranquilla e il contatto con la natura è un beneficio importantissimo per la salute. Però, è anche vero che in paese ci si può sentire un po' isolati. In conclusione, penso che non ci sia una risposta unica. La scelta migliore dipende dalle priorità che una persona ha nella vita.
+                </p>
+                <div class="mt-6">
+                    <p class="font-bold">Pregunta: ¿Cuál es la conclusión final del autor sobre el tema?</p>
+                    <ol class="list-[upper-alpha] list-inside mt-2 space-y-1">
+                        <li>La ciudad es indiscutiblemente el mejor lugar para vivir.</li>
+                        <li>La campaña es superior a la ciudad en todos los aspectos.</li>
+                        <li>No hay una respuesta única y la mejor elección es subjetiva, basada en las prioridades personales.</li>
+                    </ol>
+                    <p class="mt-4"><strong>Respuesta:</strong> <span class="gabarito-oculto">Respuesta correcta: C</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. EJERCICIOS DE FIJACIÓN -->
+        <section class="bg-[#f4f9ff] p-6 md:p-8 rounded-xl border border-[#d1e3ff]">
+            <h2 class="text-2xl font-bold text-[#005a2c] mb-6 flex items-center uppercase">📝 6. Ejercicios de Repaso del Módulo B2</h2>
+            <ol class="space-y-6">
+                <li>1. Une las dos frases: "Ho un'amica. L'amica vive a Firenze." -> <span class="gabarito-oculto">Ho un'amica che vive a Firenze.</span></li>
+                <li>2. Completa la frase con el verbo en Subjuntivo: "Spero che tu (stare) _________ bene." -> <span class="gabarito-oculto">stia</span></li>
+                <li>3. Completa con la forma correcta del Condicional Compuesto: "Se avessi saputo, (io/venire) _________." -> <span class="gabarito-oculto">sarei venuto/a</span></li>
+                <li>4. Transforma en impersonal: "(Noi) In Italia mangiamo bene." -> <span class="gabarito-oculto">In Italia si mangia bene.</span></li>
+                <li>5. Completa con "ne": "Quanti caffè hai bevuto? _________ ho bevuti tre." -> <span class="gabarito-oculto">Ne</span></li>
+                <li>6. Une las dos frases: "Questo è il motivo. Per questo motivo ti ho chiamato." -> <span class="gabarito-oculto">Questo è il motivo per cui ti ho chiamato.</span></li>
+                <li>7. Transforma en discurso indirecto: Marco ha detto: "Domani andrò al cinema." -> <span class="gabarito-oculto">Marco ha detto che il giorno dopo sarebbe andato al cinema.</span></li>
+                <li>8. Completa con el verbo en Condicional Simple: "Al posto tuo, (io/parlare) _________ con il capo." -> <span class="gabarito-oculto">parlerei</span></li>
+                <li>9. Transforma en impersonal reflexivo: "La domenica (noi) ci alziamo tardi." -> <span class="gabarito-oculto">La domenica ci si alza tardi.</span></li>
+                <li>10. Une las dos frases: "Ho parlato con la ragazza. Ti ho parlato della ragazza ieri." -> <span class="gabarito-oculto">Ho parlato con la ragazza di cui ti parlavo ieri.</span></li>
+            </ol>
+        </section>
+
+        <!-- 7. SISTEMA DE AUDIO -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase">7. Sistema de Audio y Práctica</h2>
+            <p class="text-gray-700">Utiliza los botones de audio 🔊 en cada sección para escuchar la pronunciación nativa. Recuerda que la repetición activa es fundamental. <em>¡Ascolta e ripeti! <span class="traduccion-pequena">(¡Escucha y repite!)</span></em></p>
+        </section>
+
+        <!-- 8. PRONUNCIACIÓN -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase">8. Pronunciación: La Entonación Asertiva</h2>
+            <div class="nota-dica">
+                <p>Al escribir y leer un texto argumentativo, la entonación cambia. Ya no es la melodía de una conversación casual, sino una "intonazione assertiva", más plana y controlada, que transmite autoridad y certeza.</p>
+                <p>Presta atención a cómo hablan los periodistas en el <em>telegiornale</em> (TG). La voz tiende a ser más monocorde, con pausas claras al final de las frases para marcar los puntos. El énfasis se coloca en las palabras clave que llevan el significado principal.</p>
+                <ul class="list-disc list-inside mt-4 text-sm space-y-2">
+                    <li>Ejemplo: "In conclu<strong>sio</strong>ne, | è fondamen<strong>ta</strong>le | che si <strong>pren</strong>da | una deci<strong>sio</strong>ne."</li>
+                </ul>
+                <p class="mt-4 text-sm font-semibold">Practicar la lectura de artículos de periódico en voz alta, imitando esta cadencia, es un ejercicio excelente para dominar el registro formal.</p>
+            </div>
+        </section>
+
+        <!-- 9. EXPRESIONES CULTURALES -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase">9. Expresiones Culturales: La Terza Pagina</h2>
+            <div class="bloco-cultural text-justify text-sm">
+                <p>En los periódicos italianos tradicionales, la "Terza Pagina" (Tercera Página) tiene un lugar de honor. Históricamente, mientras la primera página estaba dedicada a las noticias políticas más importantes y la segunda a la política interna, la tercera página era el espacio reservado a la cultura, a los debates intelectuales y a los ensayos de opinión escritos por grandes autores y pensadores. Era la página más prestigiosa, donde se discutía sobre literatura, arte, filosofía y las grandes cuestiones de la sociedad. Aunque el formato de los periódicos ha cambiado con el tiempo e internet, la expresión "articolo da terza pagina" todavía se usa para referirse a un texto de alta calidad, profundo y bien escrito. Es un símbolo del gran valor que la cultura italiana atribuye al debate intelectual y a la reflexión.</p>
+            </div>
+        </section>
+
+        <!-- 10. RESUMEN -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase">10. Resumen de la Clase 📑</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                <li>Esta clase integró todo el conocimiento del <strong>Módulo B2</strong> en un contexto práctico: la escritura argumentativa.</li>
+                <li>Repasamos el uso de estructuras complejas como el <strong>Subjuntivo, Condicional, Periodo Hipotético y Pronombres Relativos</strong>.</li>
+                <li>Nos enfocamos en el uso de los <strong>conectores lógicos</strong> para dar cohesión y coherencia a un texto de opinión.</li>
+                <li>¡Felicidades por completar el Módulo 4! Ahora tienes las herramientas para expresarte con fluidez y sofisticación.</li>
+            </ul>
+        </section>
+
+        <!-- 11. DESAFÍO -->
+        <section class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100 text-center">
+            <h2 class="text-2xl font-bold text-[#005a2c] border-b-2 border-[#CD212A] pb-2 mb-6 uppercase tracking-wider">11. Desafío de la Clase 🚀</h2>
+            <p class="text-gray-700 mb-6 leading-relaxed max-w-3xl mx-auto">
+                ¡Este es tu desafío final del Módulo 4! Elige uno de los siguientes temas: "Las ventajas y desventajas de vivir en el extranjero" o "La importancia de aprender una lengua extranjera". Escribe un pequeño artículo de opinión (alrededor de 100 palabras) usando al menos 5 conectores lógicos y las estructuras gramaticales del nivel B2.
+            </p>
+            <div class="text-[#CD212A] font-bold text-3xl mb-2">¡In bocca al lupo!</div>
+        </section>
+
+        <!-- GABARITO FINAL -->
+        <section class="bg-gray-800 text-white p-8 rounded-xl shadow-lg border-t-4 border-[#3498db]">
+            <h2 class="text-xl font-bold text-[#3498db] mb-4 uppercase tracking-widest text-center md:text-left">Solucionario / Gabarito</h2>
+            <div class="gabarito-section text-gray-800 p-4 rounded-md">
+                <h4 class="font-bold mb-2">Sección 5: Texto para Análisis</h4>
+                <p class="mb-4">Respuesta correcta: <strong>C</strong> (No hay una respuesta única y la mejor elección es subjetiva, basada en las prioridades personales.)</p>
+                <h4 class="font-bold mb-2">Sección 6: Ejercicios de Repaso</h4>
+                <ol class="list-decimal list-inside space-y-1">
+                    <li>Ho un'amica che vive a Firenze.</li>
+                    <li>stia</li>
+                    <li>sarei venuto/a</li>
+                    <li>In Italia si mangia bene.</li>
+                    <li>Ne</li>
+                    <li>per cui</li>
+                    <li>Marco ha detto che il giorno dopo sarebbe andato al cinema.</li>
+                    <li>parlerei</li>
+                    <li>La domenica ci si alza tardi.</li>
+                    <li>Ho parlato con la ragazza di cui ti parlavo ieri.</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-6xl mx-auto mt-12 mb-10 text-center text-sm text-gray-500">
+        <a href="https://espaco-liberdade.github.io/ESP-ITA" class="inline-block bg-[#3498db] text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-[#2980b9] transition-all transform hover:-translate-y-1 mb-4">
+            Volver al Menú Principal
+        </a>
+        <p>© 2024 Pasaporte Italiano - Clase 40</p>
+    </footer>
+
+</body>
+</html>
